@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Data
+data/
+
+# Outputs
+outputs/
+
+# Env
+.env
+*.log
+
+# Mac
+.DS_Store
