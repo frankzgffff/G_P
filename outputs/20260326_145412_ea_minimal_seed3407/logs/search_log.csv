@@ -1,0 +1,2 @@
+run_id,method,seed,iteration,phase,parent_id,child_id,fitness,val_acc,params,flops,acc_norm,param_norm,flops_norm,mutation_rate,population_diversity,reward,replaced_or_not,elapsed_time,train_loss,train_acc,controller_loss,status,error_message,best_so_far_fitness,best_so_far_val_acc,mutations
+20260326_145412_ea_minimal_seed3407,EA,3407,0,initialization,,71b7fc26bcf6,12.109375,12.109375,20474.0,41615680.0,0.5,0.5,0.5,0.4,0.0,0.0,True,115.10071687505115,2.203583371639252,15.46875,0.0,ok,,12.109375,12.109375,[]

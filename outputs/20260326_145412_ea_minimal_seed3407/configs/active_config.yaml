@@ -1,0 +1,83 @@
+preset_name: minimal
+dataset:
+  name: cifar10
+  root: data
+  download_url: https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
+  archive_name: cifar-10-python.tar.gz
+  extracted_dir: cifar-10-batches-py
+  train_size: 45000
+  val_size: 5000
+  test_size: 10000
+  image_size: 32
+  num_classes: 10
+  num_workers: 2
+  pin_memory: true
+  mean:
+  - 0.4914
+  - 0.4822
+  - 0.4465
+  std:
+  - 0.247
+  - 0.2435
+  - 0.2616
+search:
+  search_iterations: 300
+  population_size: 20
+  tournament_sample_size: 10
+  num_blocks_per_cell: 5
+  init_channels: 16
+  num_cells: 2
+  batch_size: 64
+  eval_epochs: 1
+  child_finetune_epochs: 1
+  learning_rate: 0.025
+  momentum: 0.9
+  weight_decay: 0.0003
+  label_smoothing: 0.0
+  max_train_batches_per_epoch: 20
+  max_val_batches: 20
+  base_mutation_rate: 0.4
+  top_k_candidates: 5
+  allow_parameter_inheritance: true
+retrain:
+  init_channels: 16
+  num_cells: 2
+  batch_size: 64
+  epochs: 80
+  learning_rate: 0.05
+  min_learning_rate: 0.0
+  momentum: 0.9
+  weight_decay: 0.0005
+  label_smoothing: 0.0
+  cutout: false
+  cutout_length: 16
+  max_train_batches_per_epoch: 120
+  max_val_batches: 20
+  max_test_batches: 20
+controller:
+  embedding_dim: 32
+  hidden_dim: 64
+  learning_rate: 0.005
+  weight_decay: 0.0
+  baseline_momentum: 0.9
+  entropy_weight: 0.001
+  grad_clip_norm: 5.0
+multi_objective:
+  weight_accuracy: 0.7
+  weight_params: 0.15
+  weight_flops: 0.15
+adaptive_mutation:
+  p_min: 0.2
+  p_max: 1.0
+  diversity_weight: 0.35
+  target_diversity: 0.35
+runtime:
+  num_seeds: 1
+  base_seed: 3407
+  seed_offset: 0
+  deterministic: true
+  save_top_k: 5
+  output_root: outputs
+  log_level: INFO
+  fail_fast: false
+  mpl_config_dir: outputs/.mplconfig

@@ -1,0 +1,58 @@
+preset_name: standard
+dataset:
+  name: cifar10
+  root: data
+  train_size: 45000
+  val_size: 5000
+  test_size: 10000
+  num_workers: 2
+  pin_memory: true
+search:
+  search_iterations: 1500
+  population_size: 20
+  tournament_sample_size: 10
+  num_blocks_per_cell: 5
+  init_channels: 24
+  num_cells: 2
+  batch_size: 64
+  eval_epochs: 1
+  child_finetune_epochs: 1
+  max_train_batches_per_epoch: null
+  max_val_batches: null
+  base_mutation_rate: 0.4
+  top_k_candidates: 5
+retrain:
+  init_channels: 24
+  num_cells: 6
+  batch_size: 64
+  epochs: 300
+  learning_rate: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  cutout: true
+  cutout_length: 16
+  max_train_batches_per_epoch: null
+  max_val_batches: null
+  max_test_batches: null
+controller:
+  embedding_dim: 32
+  hidden_dim: 64
+  learning_rate: 0.005
+  baseline_momentum: 0.9
+  entropy_weight: 0.001
+multi_objective:
+  weight_accuracy: 0.7
+  weight_params: 0.15
+  weight_flops: 0.15
+adaptive_mutation:
+  p_min: 0.2
+  p_max: 1.0
+  diversity_weight: 0.35
+  target_diversity: 0.35
+runtime:
+  num_seeds: 3
+  base_seed: 3407
+  deterministic: true
+  save_top_k: 5
+  output_root: outputs
+  log_level: INFO
