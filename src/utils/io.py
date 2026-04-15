@@ -50,6 +50,11 @@ def find_latest_run_dir(output_root: str | Path, method: str, preset: str) -> Pa
     root = Path(output_root)
     if not root.exists():
         return None
+    structured_method_dir = root / method.upper()
+    if structured_method_dir.is_dir():
+        candidates = [path for path in structured_method_dir.glob("seed_*") if path.is_dir()]
+        if candidates:
+            return sorted(candidates)[-1]
     pattern = f"*_{method}_{preset}_seed*"
     candidates = [path for path in root.glob(pattern) if path.is_dir()]
     if not candidates:

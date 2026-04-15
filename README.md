@@ -117,7 +117,21 @@ python run_search.py --method renas_moam --preset standard --device auto
 python retrain_best.py --method renas_moam --preset standard --device auto
 ```
 
-### Run all baselines
+### Final formal rerun preset
+
+```bash
+python run_all_baselines.py --preset final_rerun_800_s5 --device auto
+```
+
+This preset uses:
+
+- `search_iterations = 800`
+- `retrain.epochs = 120`
+- `multi_objective = 0.8 / 0.1 / 0.1`
+- `num_seeds = 5`
+- `output_root = outputs/final_rerun_800_s5`
+
+### Run all comparison methods
 
 ```bash
 python run_all_baselines.py --preset minimal --device auto
@@ -128,6 +142,7 @@ This runs:
 - `EA`
 - `RENAS`
 - `RENAS-MO`
+- `RENAS-AM`
 - `RENAS-MOAM`
 
 ### Run ablation
@@ -176,36 +191,42 @@ The resolved device is logged in every run summary and run log.
 Each experiment run is stored under:
 
 ```text
-outputs/{timestamp}_{method}_{preset}_seed{seed}/
+outputs/final_rerun_800_s5/{METHOD}/seed_{seed}/
 ```
 
 Each run contains:
 
-- `configs/`
-- `logs/`
-- `checkpoints/`
-- `figures/`
-- `architectures/`
-- `summaries/`
+- `config.yaml`
+- `run_info.json`
+- `summary.csv`
+- `summary.json`
+- `search/`
+- `search/checkpoints/`
+- `retrain/`
+- `plots/`
 
 Saved artifacts include:
 
-- Active config copy
-- Search CSV log
-- Retraining CSV log
-- Run summary CSV and JSON
-- Best architecture JSON
-- Top searched candidates JSON
-- Search archive JSON
-- Best search checkpoint
-- Final retrained checkpoint
-- Thesis-ready PNG figures
+- Active config copy at the seed root
+- Search log at `search/search_log.csv`
+- Retraining log at `retrain/training_log.csv`
+- Run summary at the seed root
+- Search artifacts in `search/`
+- Best search checkpoint in `search/checkpoints/`
+- Best retraining checkpoint in `retrain/checkpoint_best.pth`
+- Thesis-ready PNG figures in `plots/`
+
+The aggregate outputs for a full rerun are written under:
+
+```text
+outputs/final_rerun_800_s5/aggregate/
+```
 
 ## Logging And Figures
 
 ### Search logs
 
-`logs/search_log.csv` stores per-iteration search information including:
+`search/search_log.csv` stores per-iteration search information including:
 
 - parent/child IDs
 - fitness
@@ -220,7 +241,7 @@ Saved artifacts include:
 
 ### Retraining logs
 
-`logs/training_log.csv` stores:
+`retrain/training_log.csv` stores:
 
 - train/val loss
 - train/val accuracy
